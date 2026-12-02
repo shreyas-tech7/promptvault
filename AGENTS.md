@@ -25,7 +25,7 @@ Put rules that are only for this project below this line. The installer keeps th
 
 - Read PROJECT_CONTEXT.md next, then DECISIONS.md.
 - Every Server Action re-checks the signed-in user. Keep it that way: Server Actions are reachable by direct POST.
-- Redirect targets go through `safeRedirect` or `safeNext`. Only same-site paths pass.
+- Redirect targets go through `lib/safe-redirect.ts`. Only same-site paths pass. Keep `tests/safe-redirect.test.mjs` green.
 - `schema.sql` is the source of truth for tables and RLS.
 
 <!-- BEGIN:nextjs-agent-rules -->
@@ -41,7 +41,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 | Install | `npm ci` |
 | Lint | `npm run lint` |
 | Typecheck | `npx tsc --noEmit` |
-| Test | No test suite yet. CI runs lint, typecheck and build. |
+| Test | `npm test` (node --test on `tests/*.test.mjs`) |
 | Build | `npm run build` |
 | Run | `npm run dev` then open http://localhost:3000 |
 

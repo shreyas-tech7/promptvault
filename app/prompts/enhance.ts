@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 
 // Default to a current free-tier model. gemini-2.0-flash was retired on
 // 2026-06-01, so 2.5-flash is the safe baseline. Override with GEMINI_MODEL.
-const GEMINI_MODEL = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
 const SYSTEM_INSTRUCTION =
   "You are PromptVault's prompt-engineering assistant. Help the user iteratively craft and " +

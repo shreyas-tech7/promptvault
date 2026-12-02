@@ -21,7 +21,7 @@ A web app to save, organize and upvote AI prompts. Signed-in users can improve a
 
 - Parked. Last Vercel deploy 2026-06-15.
 - The Supabase project is PAUSED. The feed, sign in and saving do not work until it is restored.
-- Lint, typecheck and build pass. There are no tests.
+- Lint, typecheck, build and the redirect guard tests pass.
 
 ## Next work
 

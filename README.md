@@ -79,7 +79,7 @@ Parked. The last deploy was 2026-06-15. The Supabase project is paused, so the f
 
 ## Testing
 
-There is no test suite yet. Run `npm run lint`, `npx tsc --noEmit` and `npm run build`. CI runs the same checks plus a secret scan.
+Run `npm test` for the redirect guard tests (Node 22 or newer). Also run `npm run lint`, `npx tsc --noEmit` and `npm run build`. CI runs all of these plus a secret scan.
 
 ## Deploy
 

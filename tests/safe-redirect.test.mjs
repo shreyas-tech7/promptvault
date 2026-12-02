@@ -9,6 +9,8 @@ const allowed = [
   ["/prompts/abc?tab=1#top", "/prompts/abc?tab=1#top"],
   ["/%2F/evil.com", "/%2F/evil.com"],
   ["/%09/evil.com", "/%09/evil.com"],
+  ["/prompts/v1.2", "/prompts/v1.2"],
+  ["/prompts/..abc", "/prompts/..abc"],
 ];
 
 const rejected = [
@@ -22,6 +24,14 @@ const rejected = [
   "/\n/evil.com",
   "/\u0000/evil.com",
   "/\t\\evil.com",
+  "/..//evil.com",
+  "/.//evil.com",
+  "/%2e%2e//evil.com",
+  "/%2E%2E//evil.com",
+  "/%2e//evil.com",
+  "/./%2F/evil.com",
+  "/prompts/../..//evil.com",
+  "/..",
   "https://evil.com",
   "http://evil.com/path",
   "javascript:alert(1)",

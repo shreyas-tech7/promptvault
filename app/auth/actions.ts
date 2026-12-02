@@ -12,7 +12,8 @@ export interface AuthState {
 /** Only allow redirects to internal paths (prevents open-redirect abuse). */
 function safeRedirect(value: FormDataEntryValue | null): string {
   const target = typeof value === "string" ? value : "/";
-  return target.startsWith("/") && !target.startsWith("//") ? target : "/";
+  // Reject "//host" and "/\host": browsers read both as another site.
+  return target.startsWith("/") && !/^\/[\/\\]/.test(target) ? target : "/";
 }
 
 export async function login(

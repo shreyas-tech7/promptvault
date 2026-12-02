@@ -3,7 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 
 /** Only allow redirects to internal paths (prevents open-redirect abuse). */
 function safeNext(value: string | null): string {
-  return value && value.startsWith("/") && !value.startsWith("//") ? value : "/";
+  // Reject "//host" and "/\host": browsers read both as another site.
+  return value && value.startsWith("/") && !/^\/[\/\\]/.test(value) ? value : "/";
 }
 
 /**

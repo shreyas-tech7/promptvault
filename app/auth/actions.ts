@@ -3,17 +3,16 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { safeRedirectPath } from "@/lib/safe-redirect";
 
 export interface AuthState {
   error?: string;
   message?: string;
 }
 
-/** Only allow redirects to internal paths (prevents open-redirect abuse). */
+/** Only allow redirects to same-site paths (prevents open-redirect abuse). */
 function safeRedirect(value: FormDataEntryValue | null): string {
-  const target = typeof value === "string" ? value : "/";
-  // Reject "//host" and "/\host": browsers read both as another site.
-  return target.startsWith("/") && !/^\/[\/\\]/.test(target) ? target : "/";
+  return safeRedirectPath(value, "/");
 }
 
 export async function login(
@@ -63,7 +62,7 @@ export async function signup(
 
   // Server Actions have no `window`, so the app's public origin comes from env.
   // Must match the Site URL configured in the Supabase dashboard.
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({

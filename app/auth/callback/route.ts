@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { safeRedirectPath } from "@/lib/safe-redirect";
 
-/** Only allow redirects to internal paths (prevents open-redirect abuse). */
+/** Only allow redirects to same-site paths (prevents open-redirect abuse). */
 function safeNext(value: string | null): string {
-  return value && value.startsWith("/") && !value.startsWith("//") ? value : "/";
+  return safeRedirectPath(value, "/");
 }
 
 /**

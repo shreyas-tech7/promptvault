@@ -45,3 +45,14 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# Secrets and tool settings
+*.key
+settings.local.json
+credentials.json
+
+# Other build output
+dist/
+.venv/
+__pycache__/
+*.log

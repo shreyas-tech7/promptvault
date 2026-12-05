@@ -73,6 +73,24 @@ Open [http://localhost:3000](http://localhost:3000).
 > **Authentication → Providers → Email → Confirm email**, or use the link sent
 > to your inbox (handled by `/auth/callback`).
 
+## Status
+
+Parked. The last deploy was 2026-06-15. The Supabase project is paused, so the feed and sign in do not work until it is restored. See RUNBOOK.md.
+
+## Testing
+
+Run `npm test` for the redirect guard tests (Node 22 or newer). Also run `npm run lint`, `npx tsc --noEmit` and `npm run build`. CI runs all of these plus a secret scan.
+
+## Deploy
+
+Vercel deploys `main` on push. Set these env vars there (names only): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`, `GEMINI_API_KEY`, and optional `GEMINI_MODEL`.
+
+## Known issues
+
+- The Gemini enhancer has no rate limit. It needs a signed-in user and caps input size.
+- Usernames are not unique. If two users pick the same one, both profile pages show not found.
+- `.mcp.json` runs an MCP server with `npx ...@latest`, which is not pinned.
+
 ## Project structure
 
 ```

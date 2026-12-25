@@ -2,7 +2,7 @@
 
 ## Start locally
 
-1. `npm ci`
+1. Use Node 22 or newer. Run `npm ci`.
 2. `cp .env.example .env.local` and fill in the values.
 3. Run `schema.sql` in the Supabase SQL editor once.
 4. `npm run dev`, then open http://localhost:3000

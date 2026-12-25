@@ -18,6 +18,14 @@ Entry format:
 
 ---
 
+## D-002: README and docs match the repo
+- Date: 2026-12-25
+- Status: Accepted
+- Decision: README uses `npm ci`, lists Node 22 as a prerequisite, drops the fake env values and the false `.env.local` placeholder note, and names `npm test`. The Status section is dated and sourced to PROJECT_CONTEXT.md. CLAUDE.md points at the real route handler and notes that Supabase MCP tools are not in `.mcp.json`.
+- Why: A stranger could not follow the old Quick Start, and it claimed a git-ignored file ships in the repo.
+- Options we skipped: Changing the test runner or dev dependencies. Out of scope and the lockfile stays fixed.
+- Undo cost: low, revert the docs commit
+
 ## D-001: December 2026 cleanup
 - Date: 2026-12-02
 - Status: Accepted

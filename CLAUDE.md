@@ -8,6 +8,7 @@ npm run dev     # Next.js 16 dev server → http://localhost:3000
 npm run build   # production build
 npm run lint    # ESLint (eslint-config-next)
 npx tsc --noEmit  # type-check without building
+npm test        # redirect guard tests (Node 22+)
 ```
 
 ## Stack
@@ -18,15 +19,16 @@ npx tsc --noEmit  # type-check without building
 
 ## Architecture
 - Server components by default — add `'use client'` only when state/effects needed.
-- Route handlers: `app/api/*/route.ts`
+- Route handlers: `app/auth/callback/route.ts`
 - Supabase client: `lib/supabase/client.ts` (browser) · `lib/supabase/server.ts` (RSC/route handlers)
 - DB schema: `schema.sql` at project root — source of truth for table shapes.
 
 ## Before touching the DB
-Use MCP Supabase tools first:
+If your MCP client has the Supabase server set up (`.mcp.json` does not include it), use these tools first:
 - `list_tables` — see current schema
 - `get_advisors` — lint for security / perf issues
 - `get_logs` — runtime errors
+Otherwise, read `schema.sql`.
 
 ## Deployment
 - `vercel deploy` or push to main → Vercel auto-deploys.

@@ -86,7 +86,7 @@ To check the repo, run `npm test` (4 tests in `tests/safe-redirect.test.mjs`),
 
 ## Status
 
-Parked. The last deploy was 2026-06-15. The Supabase project is paused, so the feed and sign in do not work until it is restored. See RUNBOOK.md.
+As of 2026-12-02 (`PROJECT_CONTEXT.md`): parked. The last deploy was 2026-06-15, and the Supabase project is paused, so the feed and sign in do not work until it is restored. See RUNBOOK.md.
 
 ## Testing
 

@@ -24,10 +24,11 @@ npm test        # redirect guard tests (Node 22+)
 - DB schema: `schema.sql` at project root — source of truth for table shapes.
 
 ## Before touching the DB
-Use MCP Supabase tools first:
+If your MCP client has the Supabase server set up (`.mcp.json` does not include it), use these tools first:
 - `list_tables` — see current schema
 - `get_advisors` — lint for security / perf issues
 - `get_logs` — runtime errors
+Otherwise, read `schema.sql`.
 
 ## Deployment
 - `vercel deploy` or push to main → Vercel auto-deploys.

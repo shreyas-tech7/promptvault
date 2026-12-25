@@ -1,7 +1,7 @@
 # PromptVault
 
-A clean, modern web app to **save, organize and upvote your favorite AI prompts**
-(Coding, Writing, Image Generation and more).
+PromptVault is a web app for people who collect and reuse AI prompts. You can
+browse a public feed, save your own prompts, and upvote useful ones.
 
 Built with **Next.js 16 (App Router + Server Actions)**, **Supabase** (auth +
 Postgres + RLS), **Tailwind CSS v4** and **shadcn/ui**.
@@ -27,17 +27,25 @@ Postgres + RLS), **Tailwind CSS v4** and **shadcn/ui**.
 | Styling / UI | Tailwind CSS v4 + shadcn/ui                        |
 | Backend / DB | Supabase (`@supabase/ssr` for SSR auth) + Postgres |
 
-## Getting started
+## Quick Start
+
+### Prerequisites
+
+- Node 22 or newer and npm. CI uses Node 22 (`.github/workflows/ci.yml`).
+- A free Supabase project for auth and data.
+- Optional: a Google Gemini API key for the prompt enhancer.
 
 ### 1. Install dependencies
 
 ```bash
-npm install
+npm ci
 ```
+
+This reads `package-lock.json`.
 
 ### 2. Create a Supabase project & run the schema
 
-1. Create a project at [app.supabase.com](https://app.supabase.com).
+1. Create a project at [supabase.com/dashboard](https://supabase.com/dashboard).
 2. Open the **SQL Editor**, paste the contents of [`schema.sql`](./schema.sql),
    and run it. This creates the `profiles`, `prompts` and `upvotes` tables, all
    Row Level Security policies, and a trigger that auto-creates a profile on
@@ -45,20 +53,20 @@ npm install
 
 ### 3. Configure environment variables
 
-Copy `.env.example` to `.env.local` and fill in your project's values from
+Copy `.env.example` to `.env.local` and fill in the values from
 **Project Settings → API**:
 
 ```bash
 cp .env.example .env.local
 ```
 
-```bash
-NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-public-key
-```
+Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (see
+`.env.example`). `NEXT_PUBLIC_SITE_URL` defaults to `http://localhost:3000`.
+`GEMINI_API_KEY` and `GEMINI_MODEL` are optional and only used by the enhancer.
+`.env.local` is git-ignored and is not part of the repo.
 
-> The repo ships with placeholder values in `.env.local` so the app builds out
-> of the box — replace them with real credentials to enable auth and data.
+`npm run build` passes with no env values set; auth and data need the two
+Supabase values.
 
 ### 4. Run the dev server
 
@@ -67,6 +75,9 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+To check the repo, run `npm test` (4 tests in `tests/safe-redirect.test.mjs`),
+`npm run lint`, `npx tsc --noEmit`, and `npm run build`.
 
 > **Email confirmation:** by default Supabase requires email confirmation on
 > sign-up. For the smoothest local experience, disable it under
@@ -79,7 +90,7 @@ Parked. The last deploy was 2026-06-15. The Supabase project is paused, so the f
 
 ## Testing
 
-Run `npm test` for the redirect guard tests (Node 22 or newer). Also run `npm run lint`, `npx tsc --noEmit` and `npm run build`. CI runs all of these plus a secret scan.
+Run `npm test` for the 4 redirect guard tests in `tests/safe-redirect.test.mjs` (Node 22 or newer). Also run `npm run lint`, `npx tsc --noEmit` and `npm run build`. CI runs all of these plus a gitleaks secret scan (`.github/workflows/ci.yml`).
 
 ## Deploy
 
@@ -98,6 +109,8 @@ app/
   (auth)/             # /login, /signup — centered auth layout
   (main)/             # feed + prompt pages, with navbar/footer
     page.tsx          # public, searchable prompt feed
+    profile           # signed-in user's own profile
+    profiles/[username] # public profile page
     prompts/new       # create (protected)
     prompts/[id]      # prompt detail (public)
     prompts/[id]/edit # edit (protected, owner only)
@@ -114,9 +127,11 @@ components/
 lib/
   supabase/           # browser, server & proxy clients
   data.ts             # prompt data-access helpers
+  safe-redirect.ts    # same-site redirect guard
   types.ts            # shared types & categories
 proxy.ts              # session refresh + route protection (Next 16)
 schema.sql            # full Postgres schema + RLS
+tests/                # node --test tests (safe-redirect)
 ```
 
 ## Scripts
@@ -127,3 +142,4 @@ schema.sql            # full Postgres schema + RLS
 | `npm run build` | Production build          |
 | `npm run start` | Run the production build  |
 | `npm run lint`  | Lint with ESLint          |
+| `npm test`      | Run the redirect guard tests |
